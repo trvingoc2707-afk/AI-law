@@ -1,5 +1,15 @@
 export type Locale = "zh" | "vi";
-export type TopicId = "commuting" | "documents" | "overtime" | "general";
+
+export type TopicId =
+  | "permit"
+  | "overtime"
+  | "wage"
+  | "leave"
+  | "resignation"
+  | "accident"
+  | "documents"
+  | "arc"
+  | "general";
 
 export interface LawCitation {
   zh: string;
@@ -13,4 +23,6 @@ export interface TopicAnswer {
   keywords: { zh: string[]; vi: string[] };
   advice: { zh: string[]; vi: string[] };
   summary: { zh: string; vi: string };
+  /** Topics involving likely violations or disputes always add 1955 guidance. */
+  escalate: boolean;
 }
